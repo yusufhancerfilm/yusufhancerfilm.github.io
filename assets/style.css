@@ -1,0 +1,177 @@
+/* Yusuf Hançer — portfolyo. Renkler kurgu programındaki klip etiketlerinden gelir. */
+@font-face{font-family:Archivo;src:url(font/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(font/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+:root{color-scheme:dark;--bg:#232326;--panel:#2d2d31;--line:#46464d;--ink:#f3f2f5;--soft:#bab8c1;
+--tumu:#f3f2f5;--kisa-film:#ad8cff;--belgesel:#45b4ff;--reklam:#ffb02e;--reels:#ff78ae;--c:var(--tumu);--on:#17161a;--head:116px;--pad:clamp(16px,3.4vw,48px)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5f8;--panel:#e8e6ec;--line:#cbc8d2;--ink:#1b1a1f;--soft:#5a5763;--tumu:#1b1a1f}
+[data-cat=kisa-film]{--c:var(--kisa-film)}[data-cat=belgesel]{--c:var(--belgesel)}[data-cat=reklam]{--c:var(--reklam)}[data-cat=reels]{--c:var(--reels)}
+@media(min-width:900px){:root{--head:64px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,video,iframe{display:block;max-width:100%;border:0}
+a{color:inherit}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:750;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.6rem);font-stretch:115%;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+main:focus{outline:0}
+.wrap{max-width:1440px;margin:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:12px;top:-80px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 16px}.skip:focus{top:12px}
+
+/* Üst çubuk ve sekmeler */
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:3px solid var(--c);display:grid;grid-template:"b l" 56px "t t" 57px/1fr auto;padding-inline:var(--pad);transition:border-color .3s}
+.brand{grid-area:b;align-self:center;justify-self:start;font:750 1.15rem/1 Archivo,sans-serif;font-stretch:125%;text-decoration:none;white-space:nowrap;padding-block:12px}
+.tabs{grid-area:t;display:flex;gap:3px;align-items:flex-end;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{--c:var(--tumu);flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 13px;border-radius:9px 9px 0 0;background:var(--bg);color:var(--soft);text-decoration:none;font-weight:650;font-size:.95rem;white-space:nowrap;box-shadow:inset 0 3px var(--c);transition:background .2s,color .2s,height .2s}
+.tabs a[data-cat=kisa-film]{--c:var(--kisa-film)}.tabs a[data-cat=belgesel]{--c:var(--belgesel)}.tabs a[data-cat=reklam]{--c:var(--reklam)}.tabs a[data-cat=reels]{--c:var(--reels)}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{background:var(--c);color:var(--on);height:53px}
+:root[data-theme=light] .tabs a[data-cat=tumu][aria-current]{color:#fff}
+.tabs a:focus-visible{outline-offset:-5px;outline-color:var(--ink)}
+.tabs small{display:none;font-size:.82rem;font-weight:500;opacity:.8}
+.links{grid-area:l;display:flex;align-items:center;gap:2px;font-size:.95rem}
+.links a{padding:10px;text-decoration:none;color:var(--soft)}.links a:hover{color:var(--ink)}
+.theme{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--soft)}
+.theme::before{content:"";width:17px;height:17px;border-radius:50%;border:2px solid;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+@media(min-width:900px){.top{grid-template:"b t l" 61px/auto 1fr auto;gap:clamp(20px,3vw,52px)}.tabs{margin:0;padding:0}.tabs a{flex:0 1 auto;padding-inline:20px}.tabs small{display:inline}}
+
+/* Sahne */
+.stage{position:relative;isolation:isolate;height:calc(100svh - var(--head) - var(--tl));--tl:172px;min-height:400px;max-height:940px;background:#000;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.stage>*{position:absolute}
+.stage .blur{inset:-60px;width:calc(100% + 120px);max-width:none;height:calc(100% + 120px);object-fit:cover;filter:blur(34px) brightness(.45);z-index:-3}
+.stage .shot{inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.stage picture{display:contents}.stage .shot{position:absolute}.stage .hero{object-position:72% 30%}
+.stage[data-shape=dikey] .shot{left:auto;right:7vw;width:auto;aspect-ratio:9/16}
+.stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(0 0 0/.86),rgb(0 0 0/.42) 48%,transparent 80%)}
+.stage .say{position:relative;width:100%;padding:0 var(--pad) clamp(22px,4vh,44px);max-width:1440px;margin-inline:auto}
+.stage[data-shape=dikey] .say{padding-right:calc(7vw + 48svh)}
+.say h1,.say .t{color:#fff;text-shadow:0 2px 26px rgb(0 0 0/.45);font:750 clamp(2.6rem,9.4vw,9rem)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.035em;text-wrap:balance}
+.say .t[data-len=m]{font-size:clamp(2.1rem,6vw,5.6rem);font-stretch:112%;line-height:.96}
+.say .t[data-len=l]{font-size:clamp(1.8rem,4.3vw,4rem);font-stretch:100%;line-height:1;letter-spacing:-.02em;max-width:20ch}
+.stage[data-shape=dikey] .say .t{font-size:clamp(2rem,5vw,4.6rem);font-stretch:100%;line-height:.98}
+.say p{margin-top:14px;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.45;max-width:46ch;color:#e6e4ea}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:6px;background:var(--c);color:var(--on);font-weight:700;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn.play::before{content:"";border:7px solid transparent;border-left:11px solid;border-right:0}
+.btn.ghost{background:rgb(255 255 255/.16);color:#fff}
+.stage .btn:not(.ghost){background:var(--c)}
+:root[data-theme=light] [data-cat=tumu] .stage .btn:not(.ghost){background:#fff}
+[hidden]{display:none!important}
+
+/* Timeline: her kategori bir iz, her proje bir klip */
+.tl{background:var(--panel);padding:10px var(--pad) 14px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;height:172px;align-content:center;border-bottom:1px solid var(--line)}
+.tracks{display:grid;gap:4px;align-content:center;height:146px}
+.track{display:flex;gap:3px;height:32px;transition:height .3s,opacity .3s}
+.track[data-cat]{--k:var(--c)}
+.clip{position:relative;flex:var(--w) 1 0;overflow:hidden;display:flex;align-items:center;padding:0 9px;border-radius:3px;background:color-mix(in srgb,var(--k) 72%,#1b1a1f);color:#121115;font-size:.82rem;font-weight:650;line-height:1.2;text-decoration:none;transition:background .2s}
+.clip span{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip:hover,.clip[aria-current]{background:var(--k)}
+.clip[aria-current]{box-shadow:inset 0 0 0 2px #fff}
+.clip:focus-visible{outline-color:var(--ink);outline-offset:1px;overflow:visible;z-index:1}
+.clip[aria-current]::after{content:"";position:absolute;inset-block:0;left:calc(var(--p,0)*100%);width:3px;background:#e01f3d}
+.tl.solo .track{height:9px;opacity:.38}.tl.solo .track .clip span{display:none}
+.tl.solo .track.on{height:104px;opacity:1}
+.tl.solo .on .clip{align-items:flex-end;padding:7px 6px;background:none}
+.tl.solo .on .clip span{padding-block:0!important;border-block:3px solid var(--k);white-space:normal;color:#121115;background:var(--k);padding:3px 7px;border-radius:2px;-webkit-line-clamp:2}.tl.solo .on .clip span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.clip img{display:none}
+.tl.solo .on .clip img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .2s}
+.tl.solo .on .clip:hover img,.tl.solo .on .clip[aria-current] img{opacity:1}
+.tl.solo .on .clip{border-top:5px solid var(--k)}
+.pause{align-self:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:none;display:grid;place-items:center}
+.pause::before{content:"";width:13px;height:15px;border:solid;border-width:0 4px}
+.pause[aria-pressed=true]::before{width:0;height:0;border-color:transparent;border-left-color:currentColor;border-width:8px 0 8px 13px;margin-left:3px}
+@media(max-width:899px){.brand{font-size:1rem;font-stretch:105%}.links{font-size:.9rem}.links a{padding:10px 7px}.theme{margin-right:-10px}.tall{padding-top:20px}
+.stage{height:calc(100svh - var(--head) - 190px);min-height:380px}
+.stage .hero{object-position:73% 30%}
+.stage[data-shape=dikey] .shot{right:0;left:0;margin:auto;width:100%;aspect-ratio:auto;object-position:50% 25%}.stage[data-shape=dikey] .say{padding-right:var(--pad)}
+.tl{padding-block:10px}.tl .clip{padding:0 5px}.tl:not(.solo) .clip span{display:none}
+.tl.solo .on{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.tl.solo .on .clip{flex:1 0 136px;scroll-snap-align:start;font-size:.8rem;padding:6px}}
+
+/* Proje ızgarası: aynı satırda yatay ve dikey işler eşit yükseklikte */
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sec>header,.gh{margin-bottom:clamp(24px,3.5vw,48px)}
+.grid{display:flex;flex-wrap:wrap;gap:30px 14px;--h:300px}
+.grid[data-show=tumu],.grid[data-show=belgesel]{--h:230px}
+.card{flex:var(--ar) 1 calc(var(--ar)*var(--h));text-decoration:none;display:block}
+.card.off{display:none}
+.shot-box{position:relative;overflow:hidden;aspect-ratio:var(--ar);background:var(--panel);border-radius:4px;border-top:5px solid var(--c)}
+.shot-box>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot-box video{opacity:0;transition:opacity .25s}.live video{opacity:1}
+.card h3{font:700 1.08rem/1.25 Archivo,sans-serif;margin-top:12px;text-decoration:underline transparent 2px;text-underline-offset:4px;transition:text-decoration-color .15s}
+.card:hover h3{text-decoration-color:var(--c)}
+.card p{color:var(--soft);font-size:.93rem;line-height:1.4;margin-top:3px;display:flex;flex-wrap:wrap;column-gap:12px}
+@media(max-width:899px){.grid.grid{--h:250px;gap:24px 12px}}
+
+/* Hakkımda */
+.about{display:grid;gap:clamp(28px,5vw,80px)}
+.about img{width:100%;aspect-ratio:4/5;height:auto;max-height:680px;object-fit:cover;border-radius:4px}
+.about p{max-width:62ch;color:var(--soft);margin-top:18px}.about .lead{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35;color:var(--ink);font-weight:550}
+@media(min-width:900px){.about{grid-template-columns:5fr 7fr;align-items:center}}
+
+/* Hizmetler ve süreç */
+.svc{display:grid;gap:3px}
+.svc a{display:grid;gap:6px 32px;padding:24px clamp(18px,2.4vw,34px);background:var(--c);color:var(--on);text-decoration:none;border-radius:4px;transition:padding .25s}
+.svc h3{font-size:clamp(1.5rem,2.9vw,2.5rem);font-stretch:112%;letter-spacing:-.015em}
+.svc p{line-height:1.45;max-width:46ch;font-weight:500}
+@media(min-width:900px){.svc a{grid-template-columns:6fr 5fr;align-items:center}.svc a:hover{padding-left:64px}}
+.steps{display:grid;gap:26px;counter-reset:s}
+.steps li{counter-increment:s;border-left:3px solid var(--line);padding-left:20px}
+.steps h3{font-size:1.35rem;font-stretch:110%;margin-bottom:8px}.steps h3::before{content:counter(s) ". "}
+.steps p{color:var(--soft);line-height:1.5}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,1fr);gap:22px}.steps li{border-left:0;border-top:3px solid var(--line);padding:20px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-10px;left:0;width:3px;height:17px;background:#e01f3d}}
+
+/* İletişim */
+.contact{background:var(--c);color:var(--on);transition:background .4s}
+:root[data-theme=light] [data-cat=tumu] .contact{color:#fff}
+.contact .wrap{padding-block:clamp(64px,9vw,130px) 28px}
+.contact h2{font-size:clamp(2.5rem,8.6vw,8rem);font-stretch:125%;letter-spacing:-.035em;line-height:.94}
+.contact .mail{display:inline-block;margin-top:clamp(28px,4vw,56px);font-size:clamp(1.15rem,2.6vw,2.1rem);font-weight:650;text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.contact ul{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:20px}.contact li a{display:block;padding:10px 0;font-weight:650;text-underline-offset:5px}
+.contact :focus-visible{outline-color:currentColor}
+.contact footer{margin-top:clamp(48px,7vw,100px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.93rem}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;width:56px;height:56px;border-radius:50%;background:#1faf54;color:#fff;display:grid;place-items:center;box-shadow:0 3px 14px rgb(0 0 0/.35);transition:transform .25s,opacity .25s}
+.wa svg{width:30px}.wa.gone{transform:translateY(90px);opacity:0;visibility:hidden}
+
+/* Proje sayfası */
+.ph{padding-block:clamp(32px,5vw,72px) clamp(22px,3vw,40px)}
+.ph h1{font-size:clamp(2.3rem,7vw,6.4rem);font-stretch:122%;letter-spacing:-.03em;line-height:.95}
+.ph h1.long{font-size:clamp(1.9rem,4.6vw,4.2rem);font-stretch:100%;max-width:24ch}
+.player{position:relative;background:#000;border-radius:4px;overflow:hidden;aspect-ratio:16/9;max-height:84svh;width:100%;border-top:5px solid var(--c)}
+.player>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.player button{border:0;padding:0;background:none}.player button img{width:100%;height:100%;object-fit:cover}
+.player button::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--c) conic-gradient(from 60deg at 34% 50%,transparent 0 0);transition:scale .2s}
+.player button::before{content:"";position:absolute;z-index:1;left:50%;top:50%;translate:-36% -50%;border:17px solid transparent;border-left:27px solid var(--on);border-right:0}
+.player button:hover::after{scale:1.08}
+.player.d{aspect-ratio:9/16;width:min(100%,calc(80svh*9/16));max-height:none}
+.info{display:grid;gap:32px;padding-block:clamp(28px,4vw,56px)}
+.info>p{font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.55;max-width:58ch}
+.facts{display:grid;grid-template-columns:1fr;align-content:start}
+.facts div{display:grid;grid-template-columns:8em 1fr;padding:11px 0;border-top:1px solid var(--line)}.facts dt{color:var(--soft)}
+@media(min-width:900px){.info{grid-template-columns:7fr 5fr;gap:64px}
+.tall{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,5vw,88px);align-items:end}.tall .player.d{width:calc(80svh*9/16);max-width:42vw}.tall .info{grid-template-columns:1fr;gap:32px}.tall .ph{padding-top:0}.tall{padding-top:40px}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:22px 14px}
+@media(min-width:900px){.gal{grid-template-columns:repeat(5,1fr)}.gal.few{grid-template-columns:repeat(4,1fr)}}
+.gal .player.d{width:100%}.gal p{display:flex;justify-content:space-between;font-size:.93rem;color:var(--soft);margin-top:8px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding-bottom:clamp(56px,8vw,110px)}
+.next a{background:var(--panel);padding:22px;text-decoration:none;border-radius:4px;line-height:1.3;font-weight:700}.next a:hover{background:var(--c);color:var(--on)}
+.next small{display:block;font-weight:500;font-size:.9rem;margin-bottom:4px}.next a+a{text-align:right}
+.lost{min-height:62svh;display:grid;align-content:center;justify-items:start;gap:20px}.lost h1{font-size:clamp(2.6rem,8vw,7rem);font-stretch:125%;letter-spacing:-.03em}
+
+/* Oynatıcı penceresi */
+dialog{border:0;padding:0;background:#000;color:#fff;width:min(94vw,calc(84svh*16/9));aspect-ratio:16/9;max-width:none;max-height:none;overflow:visible;border-top:5px solid var(--c)}
+dialog.d{width:min(92vw,calc(84svh*9/16));aspect-ratio:9/16}
+dialog::backdrop{background:rgb(0 0 0/.88)}
+dialog iframe,dialog video{width:100%;height:100%}
+dialog button{position:absolute;right:0;top:-54px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#fff;color:#17161a;font-weight:700}
+
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}html{scroll-behavior:smooth}::view-transition-group(*){animation-duration:.35s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+
+/* Archivo ölçülerine göre ince ayar */
+.contact h2{font-size:clamp(2.2rem,7.2vw,7rem)}
+@media(min-width:900px){.intro .t{max-width:5em}}
+@media(max-width:899px){.stage .btn{padding-inline:17px}.tabs a{padding-inline:10px;font-size:.9rem}}
